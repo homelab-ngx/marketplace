@@ -93,6 +93,10 @@ This marketplace is included in every homelab-ngx instance. You can search, inst
 
   Media library maintenance tool for Plex, Jellyfin and Emby.
 
+- **[MariaDB](https://github.com/homelab-ngx/stack-mariadb)**
+
+  MariaDB server is a community developed fork of MySQL server.
+
 - **[Mealie](https://github.com/homelab-ngx/stack-mealie)**
 
   Self-hosted recipe manager and meal planner that imports recipes from URLs.
