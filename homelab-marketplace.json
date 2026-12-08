@@ -349,6 +349,29 @@
       ]
     },
     {
+      "source": "github:homelab-ngx/stack-ollama",
+      "name": "ollama",
+      "version": "1.1",
+      "description": "Ollama local model runner and Open WebUI chat interface.",
+      "icon": "ollama",
+      "services": [
+        {
+          "unit": "open-webui.service",
+          "label": "Open WebUI",
+          "description": "User-friendly AI interface supporting Ollama and OpenAI-compatible APIs.",
+          "upstream": "https://openwebui.com",
+          "icon": "open-webui"
+        },
+        {
+          "unit": "ollama.service",
+          "label": "Ollama",
+          "description": "Get up and running with DeepSeek, Qwen, Gemma and other models locally.",
+          "upstream": "https://ollama.com",
+          "icon": "ollama"
+        }
+      ]
+    },
+    {
       "source": "github:homelab-ngx/stack-paperless",
       "name": "paperless",
       "version": "1.1",

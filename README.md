@@ -97,6 +97,14 @@ This marketplace is included in every homelab-ngx instance. You can search, inst
 
   A safe home for all your data: file sync, calendars, contacts and sharing.
 
+- **Ollama** · part of [ollama](https://github.com/homelab-ngx/stack-ollama)
+
+  Get up and running with DeepSeek, Qwen, Gemma and other models locally.
+
+- **Open WebUI** · part of [ollama](https://github.com/homelab-ngx/stack-ollama)
+
+  User-friendly AI interface supporting Ollama and OpenAI-compatible APIs.
+
 - **[Paperless-ngx](https://github.com/homelab-ngx/stack-paperless)**
 
   Document management system to scan, index and archive your documents.
