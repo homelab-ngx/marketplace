@@ -1,0 +1,27 @@
+{
+  "stacks": [
+    "github:homelab-ngx/stack-actual",
+    "github:homelab-ngx/stack-arr",
+    "github:homelab-ngx/stack-audiobookshelf",
+    "github:homelab-ngx/stack-authelia",
+    "github:homelab-ngx/stack-calibre-web",
+    "github:homelab-ngx/stack-dashy",
+    "github:homelab-ngx/stack-frigate",
+    "github:homelab-ngx/stack-ha-bridge",
+    "github:homelab-ngx/stack-heimdall",
+    "github:homelab-ngx/stack-homarr",
+    "github:homelab-ngx/stack-homepage",
+    "github:homelab-ngx/stack-immich",
+    "github:homelab-ngx/stack-mealie",
+    "github:homelab-ngx/stack-navidrome",
+    "github:homelab-ngx/stack-pinchflat",
+    "github:homelab-ngx/stack-plex-jellyfin",
+    "github:homelab-ngx/stack-pocket-id",
+    "github:homelab-ngx/stack-samba",
+    "github:homelab-ngx/stack-stirling-pdf",
+    "github:homelab-ngx/stack-syslog",
+    "github:homelab-ngx/stack-torrent",
+    "github:homelab-ngx/stack-uptime-kuma",
+    "github:homelab-ngx/stack-vaultwarden"
+  ]
+}

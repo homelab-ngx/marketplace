@@ -1,0 +1,47 @@
+# Keeps homelab-marketplace.json in sync with sources.json.
+name: index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - sources.json
+      - .github/workflows/index.yml
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install check-jsonschema
+        run: pipx install check-jsonschema
+      - name: Generate homelab-marketplace.json
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          curl -fsSL https://raw.githubusercontent.com/homelab-ngx/homelab-ngx/main/scripts/marketplace-index \
+            | bash -s -- \
+              --stack-schema https://homelab-ngx.com/schema/stack-1.json \
+              --index-schema https://homelab-ngx.com/schema/marketplace-1.json \
+              --skipped-file /tmp/skipped.txt
+      - name: Commit the index when changed
+        run: |
+          if [ -n "$(git status --porcelain -- homelab-marketplace.json)" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add homelab-marketplace.json
+            git commit -m 'index: update homelab-marketplace.json'
+            git push
+          fi
+      - name: Fail if any source was skipped
+        run: |
+          if [ -s /tmp/skipped.txt ]; then
+            cat /tmp/skipped.txt >&2
+            exit 1
+          fi
