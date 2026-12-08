@@ -1,33 +1,117 @@
-# marketplace
+# homelab-ngx Marketplace
 
-The default marketplace for [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx). It lists the public `homelab-ngx/stack-*` stacks in `homelab-marketplace.json` so a host can search them by stack or service.
+Stacks for [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx) let you run self-hosted apps on your homelab-ngx instance, such as a [photo library](https://github.com/homelab-ngx/stack-immich), a [media server](https://github.com/homelab-ngx/stack-plex-jellyfin), a [password manager](https://github.com/homelab-ngx/stack-vaultwarden) or a [file server](https://github.com/homelab-ngx/stack-samba).
 
-`homelab-marketplace.json` is generated from `sources.json` by `.github/workflows/index.yml`. Edit `sources.json`, not the index.
+This marketplace is included in every homelab-ngx instance. You can search, install and configure these stacks from **Add a stack** in the dashboard. Each stack lives in its own repository, so installing one fetches that repository and asks you to approve the access it needs.
 
-## How a host uses it
+## Stacks provided by this repository
 
-A homelab-ngx host includes `github:homelab-ngx/marketplace` by default and accepts up to 20 marketplaces. It fetches `homelab-marketplace.json` with `nix flake prefetch`, caches the index, and searches it locally so no query leaves the host. Nothing in the repository is evaluated.
+<!-- stacks:start -->
+<!-- Generated from homelab-marketplace.json. Edit sources.json, not these lines. -->
 
-A marketplace only lists stacks. Adding a stack from search fetches the stack's own repository at its newest commit and asks you to approve its grants. Removing or changing a marketplace does not touch installed stacks, and stack updates come only from each stack's own repository.
+- **[actual](https://github.com/homelab-ngx/stack-actual)**
+
+  Actual Budget sync server and web app for envelope budgeting.
+
+- **[arr](https://github.com/homelab-ngx/stack-arr)**
+
+  The arr apps for TV, movies and music, with indexers, subtitles, requests and Usenet. Includes Sonarr, Radarr, Lidarr, Prowlarr, Seerr, Maintainerr, Bazarr and SABnzbd.
+
+- **[audiobookshelf](https://github.com/homelab-ngx/stack-audiobookshelf)**
+
+  Audiobookshelf server for audiobooks and podcasts.
+
+- **[authelia](https://github.com/homelab-ngx/stack-authelia)**
+
+  Authelia authentication server configured as an OpenID Connect provider.
+
+- **[calibre-web](https://github.com/homelab-ngx/stack-calibre-web)**
+
+  Calibre-Web-Automated ebook library and its book downloader.
+
+- **[dashy](https://github.com/homelab-ngx/stack-dashy)**
+
+  Dashy personal dashboard for links, status checks and widgets.
+
+- **[frigate](https://github.com/homelab-ngx/stack-frigate)**
+
+  Frigate network video recorder with local object detection for IP cameras.
+
+- **[ha-bridge](https://github.com/homelab-ngx/stack-ha-bridge)**
+
+  MQTT bridge exposing host metrics, backups and stack controls to Home Assistant.
+
+- **[heimdall](https://github.com/homelab-ngx/stack-heimdall)**
+
+  Heimdall application dashboard and start page.
+
+- **[homarr](https://github.com/homelab-ngx/stack-homarr)**
+
+  Homarr dashboard with boards, app links and service integrations.
+
+- **[homepage](https://github.com/homelab-ngx/stack-homepage)**
+
+  Homepage start page and application dashboard with service widgets.
+
+- **[immich](https://github.com/homelab-ngx/stack-immich)**
+
+  Immich self-hosted photo and video library with machine learning.
+
+- **[mealie](https://github.com/homelab-ngx/stack-mealie)**
+
+  Mealie self-hosted recipe manager and meal planner.
+
+- **[navidrome](https://github.com/homelab-ngx/stack-navidrome)**
+
+  Navidrome music server and deemix downloader for a shared library.
+
+- **[pinchflat](https://github.com/homelab-ngx/stack-pinchflat)**
+
+  Pinchflat YouTube media manager for downloading channels and playlists.
+
+- **[players](https://github.com/homelab-ngx/stack-plex-jellyfin)**
+
+  Plex and Jellyfin media servers with WatchState play-state sync.
+
+- **[pocket-id](https://github.com/homelab-ngx/stack-pocket-id)**
+
+  Pocket ID OpenID Connect provider using passkeys.
+
+- **[samba](https://github.com/homelab-ngx/stack-samba)**
+
+  Samba SMB file server with LAN discovery for Windows and macOS.
+
+- **[stirling-pdf](https://github.com/homelab-ngx/stack-stirling-pdf)**
+
+  Stirling-PDF web app for editing, converting and OCRing PDF files.
+
+- **[syslog](https://github.com/homelab-ngx/stack-syslog)**
+
+  Syslog receiver that stores network device logs in the stack journal.
+
+- **[torrent](https://github.com/homelab-ngx/stack-torrent)**
+
+  BitTorrent clients (qBittorrent, Transmission and Deluge) behind a WireGuard VPN. Also includes qui.
+
+- **[uptime-kuma](https://github.com/homelab-ngx/stack-uptime-kuma)**
+
+  Uptime Kuma uptime monitor for websites, ports and hosts.
+
+- **[vaultwarden](https://github.com/homelab-ngx/stack-vaultwarden)**
+
+  Vaultwarden password manager server compatible with Bitwarden clients.
+
+<!-- stacks:end -->
+
+## Screenshots
+
+![Searching stacks on the Add a stack page in the homelab-ngx dashboard](images/add-stack-search.png)
+
+![Managing marketplaces in the homelab-ngx dashboard](images/marketplaces-dialog.png)
 
 ## Adding a stack
 
-Every entry in `sources.json` is a stack source accepted by [scripts/marketplace-index](https://github.com/homelab-ngx/homelab-ngx/blob/main/scripts/marketplace-index):
-
-- `github:owner/repo` or `github:owner/repo/<ref>`
-- `git+https://host/path` or `git+https://host/path?ref=<ref>`
-
-`git+ssh://` and `git+file://` sources are refused. Each stack repository must have a version `1.x` `homelab-stack.json` at its root that validates against `https://homelab-ngx.com/schema/stack-1.json`.
-
-The workflow runs on pushes to `sources.json`, daily, and on manual dispatch. It copies each stack's metadata into `homelab-marketplace.json` in `sources.json` order and validates the result against `https://homelab-ngx.com/schema/marketplace-1.json`. If a source fails to clone or validate, the workflow skips it, commits the rest, and fails the run so the skipped source shows in the log.
-
-## Running your own marketplace
-
-Create a git repository with `sources.json` and copy `.github/workflows/index.yml` from this repository. Add it on your host by its source, such as `github:owner/repo`. The host names each marketplace after its source, since the index has no name field.
-
-See [docs/marketplace.md](https://github.com/homelab-ngx/homelab-ngx/blob/main/docs/marketplace.md) for the index format, validation rules, and icon slug rules.
-
-Keep a marketplace repository to its index: `sources.json`, `homelab-marketplace.json`, `.github/workflows/index.yml`, `README.md`, and `LICENSE`. A host fetches the repository with `nix flake prefetch`, which copies the whole tree into its Nix store on every new commit with only a 2-minute fetch timeout and no size cap. Do not commit images, archives, or stack files.
+To add a stack to this marketplace, open a pull request adding its repository to [`sources.json`](sources.json). The index and the list above update automatically after merge.
 
 ## License
 

@@ -1,0 +1,152 @@
+#!/usr/bin/env bash
+# Writes the stack list from homelab-marketplace.json into README.md between
+# two marker lines. Everything outside those markers stays untouched.
+#
+#   update-readme [--check] [DIR]
+#
+# DIR holds homelab-marketplace.json and README.md (default: .).
+# --check writes nothing and exits non-zero if README.md is out of date.
+# Needs bash, jq and awk.
+set -euo pipefail
+
+start='<!-- stacks:start -->'
+end='<!-- stacks:end -->'
+
+check=''
+dir=.
+while [ $# -gt 0 ]; do
+  case $1 in
+    --check) check=1; shift ;;
+    -h|--help)
+      echo "usage: update-readme [--check] [DIR]" >&2
+      exit 0
+      ;;
+    -*)
+      echo "update-readme: unknown option $1" >&2
+      exit 2
+      ;;
+    *) dir=$1; shift ;;
+  esac
+done
+
+index=$dir/homelab-marketplace.json
+readme=$dir/README.md
+[ -f "$index" ] || { echo "update-readme: no $index" >&2; exit 1; }
+[ -f "$readme" ] || { echo "update-readme: no $readme" >&2; exit 1; }
+
+for marker in "$start" "$end"; do
+  [ "$(grep -cxF -- "$marker" "$readme")" = 1 ] || {
+    echo "update-readme: $readme needs the line '$marker' once" >&2
+    exit 1
+  }
+done
+
+start_line=$(grep -nxF -- "$start" "$readme" | cut -d: -f1)
+end_line=$(grep -nxF -- "$end" "$readme" | cut -d: -f1)
+if [ "$start_line" -ge "$end_line" ]; then
+  echo "update-readme: '$start' must appear before '$end' in $readme" >&2
+  exit 1
+fi
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+jq -r '
+  def repo_url:
+    if startswith("github:") then
+      (.[7:] | split("/")) as $p
+      | if ($p | length) > 2 then
+          "https://github.com/\($p[0])/\($p[1])/tree/\($p[2:] | join("/"))"
+        else
+          "https://github.com/\($p[0])/\($p[1])"
+        end
+    elif startswith("git+https://") then
+      .[4:] | split("?")[0] | sub("\\.git$"; "")
+    else
+      .
+    end;
+
+  def svc_label:
+    if (.label // "") != "" then .label
+    else (.unit | sub("\\.service$"; ""))
+    end;
+
+  def join_and:
+    if length == 0 then ""
+    elif length == 1 then .[0]
+    elif length == 2 then "\(.[0]) and \(.[1])"
+    else "\(.[0:-1] | join(", ")) and \(.[-1])"
+    end;
+
+  def ensure_dot:
+    if . == "" then ""
+    elif test("[.!?]$") then .
+    else . + "."
+    end;
+
+  def words:
+    ascii_downcase | [scan("[a-z0-9]+")];
+
+  def mentioned_in($desc):
+    ($desc | ascii_downcase) as $d
+    | (words | length > 0)
+    and (words | all(. as $w | ($d | test("(^|[^a-z0-9])" + $w + "([^a-z0-9]|$)"))));
+
+  def stack_body:
+    ((.services // []) | map(select((.description // "") != ""))) as $described
+    | (if ($described | length) > 0 then $described else (.services // []) end) as $apps
+    | ($apps | map(svc_label)) as $labels
+    | ((.description // "") | gsub("\\s+"; " ") | gsub("^ | $"; "")) as $desc
+    | if $desc != "" then
+        if ($labels | length) > 1 then
+          ($labels | map(select(mentioned_in($desc) | not))) as $missing
+          | if ($missing | length) == 0 then
+              $desc | ensure_dot
+            elif ($missing | length) == ($labels | length) then
+              "\($desc | ensure_dot) Includes \($labels | join_and)."
+            else
+              "\($desc | ensure_dot) Also includes \($missing | join_and)."
+            end
+        else
+          $desc | ensure_dot
+        end
+      elif ($described | length) == 1 then
+        ($described[0].description | gsub("\\s+"; " ") | gsub("^ | $"; "") | ensure_dot)
+      elif ($labels | length) > 0 then
+        "Includes \($labels | join_and)."
+      else
+        ""
+      end;
+
+  .stacks
+  | map(
+      "- **[\(.name)](\(.source | repo_url))**"
+      + (stack_body as $b | if $b != "" then "\n\n  \($b)" else "" end)
+    )
+  | join("\n\n")
+' "$index" > "$tmp/section"
+
+awk -v start="$start" -v end="$end" -v section="$tmp/section" '
+  $0 == start {
+    print
+    print "<!-- Generated from homelab-marketplace.json. Edit sources.json, not these lines. -->"
+    print ""
+    while ((getline line < section) > 0) print line
+    print ""
+    skip = 1
+    next
+  }
+  $0 == end { skip = 0 }
+  !skip { print }
+' "$readme" > "$tmp/README.md"
+
+if cmp -s "$readme" "$tmp/README.md"; then
+  exit 0
+fi
+if [ -n "$check" ]; then
+  echo "update-readme: $readme does not match $index. Run scripts/update-readme to update it." >&2
+  diff -u "$readme" "$tmp/README.md" >&2 || true
+  exit 1
+fi
+cat "$tmp/README.md" > "$readme"
+echo "update-readme: updated $readme"
