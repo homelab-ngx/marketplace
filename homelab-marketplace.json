@@ -1,0 +1,360 @@
+{
+  "$schema": "https://homelab-ngx.com/schema/marketplace-1.json",
+  "version": "1.0",
+  "stacks": [
+    {
+      "source": "github:homelab-ngx/stack-actual",
+      "name": "actual",
+      "version": "1.0",
+      "icon": "actual-budget",
+      "services": [
+        {
+          "unit": "actual.service",
+          "icon": "actual-budget"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-arr",
+      "name": "arr",
+      "version": "1.0",
+      "icon": "sonarr",
+      "services": [
+        {
+          "unit": "sonarr.service",
+          "icon": "sonarr"
+        },
+        {
+          "unit": "radarr.service",
+          "icon": "radarr"
+        },
+        {
+          "unit": "lidarr.service",
+          "icon": "lidarr"
+        },
+        {
+          "unit": "prowlarr.service",
+          "icon": "prowlarr"
+        },
+        {
+          "unit": "postgresql.service",
+          "icon": "postgresql"
+        },
+        {
+          "unit": "seerr.service",
+          "icon": "seerr"
+        },
+        {
+          "unit": "maintainerr.service",
+          "icon": "maintainerr"
+        },
+        {
+          "unit": "bazarr.service",
+          "icon": "bazarr"
+        },
+        {
+          "unit": "sabnzbd.service",
+          "icon": "sabnzbd"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-audiobookshelf",
+      "name": "audiobookshelf",
+      "version": "1.0",
+      "icon": "audiobookshelf",
+      "services": [
+        {
+          "unit": "audiobookshelf.service",
+          "icon": "audiobookshelf"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-authelia",
+      "name": "authelia",
+      "version": "1.0",
+      "icon": "authelia",
+      "services": [
+        {
+          "unit": "authelia-main.service",
+          "icon": "authelia"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-calibre-web",
+      "name": "calibre-web",
+      "version": "1.0",
+      "icon": "calibre-web",
+      "services": [
+        {
+          "unit": "podman-calibre-web.service",
+          "icon": "calibre-web"
+        },
+        {
+          "unit": "podman-calibre-web-downloader.service",
+          "icon": "calibre-web-automated-book-downloader"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-dashy",
+      "name": "dashy",
+      "version": "1.0",
+      "icon": "dashy",
+      "services": [
+        {
+          "unit": "dashy.service",
+          "icon": "dashy"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-frigate",
+      "name": "frigate",
+      "version": "1.0",
+      "icon": "frigate",
+      "services": [
+        {
+          "unit": "podman-frigate.service",
+          "icon": "frigate"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-ha-bridge",
+      "name": "ha-bridge",
+      "version": "1.0",
+      "icon": "home-assistant",
+      "services": [
+        {
+          "unit": "homelab-ha.service",
+          "icon": "home-assistant"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-heimdall",
+      "name": "heimdall",
+      "version": "1.0",
+      "icon": "heimdall",
+      "services": [
+        {
+          "unit": "phpfpm-heimdall.service",
+          "icon": "heimdall"
+        },
+        {
+          "unit": "nginx.service",
+          "icon": "nginx"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-homarr",
+      "name": "homarr",
+      "version": "1.0",
+      "icon": "homarr",
+      "services": [
+        {
+          "unit": "podman-homarr.service",
+          "icon": "homarr"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-homepage",
+      "name": "homepage",
+      "version": "1.0",
+      "icon": "homepage",
+      "services": [
+        {
+          "unit": "homepage-dashboard.service",
+          "icon": "homepage"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-immich",
+      "name": "immich",
+      "version": "1.0",
+      "icon": "immich",
+      "services": [
+        {
+          "unit": "immich-server.service",
+          "icon": "immich"
+        },
+        {
+          "unit": "immich-machine-learning.service",
+          "icon": "immich"
+        },
+        {
+          "unit": "postgresql.service",
+          "icon": "postgresql"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-mealie",
+      "name": "mealie",
+      "version": "1.0",
+      "icon": "mealie",
+      "services": [
+        {
+          "unit": "mealie.service",
+          "icon": "mealie"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-navidrome",
+      "name": "navidrome",
+      "version": "1.0",
+      "icon": "navidrome",
+      "services": [
+        {
+          "unit": "navidrome.service",
+          "icon": "navidrome"
+        },
+        {
+          "unit": "deemix.service",
+          "icon": "deemix"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-pinchflat",
+      "name": "pinchflat",
+      "version": "1.0",
+      "icon": "pinchflat",
+      "services": [
+        {
+          "unit": "pinchflat.service",
+          "icon": "pinchflat"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-plex-jellyfin",
+      "name": "players",
+      "version": "1.0",
+      "icon": "plex",
+      "services": [
+        {
+          "unit": "plex.service",
+          "icon": "plex"
+        },
+        {
+          "unit": "jellyfin.service",
+          "icon": "jellyfin"
+        },
+        {
+          "unit": "podman-watchstate.service"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-pocket-id",
+      "name": "pocket-id",
+      "version": "1.0",
+      "icon": "pocket-id",
+      "services": [
+        {
+          "unit": "pocket-id.service",
+          "icon": "pocket-id"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-samba",
+      "name": "samba",
+      "version": "1.0",
+      "icon": "samba-server",
+      "services": [
+        {
+          "unit": "samba-smbd.service",
+          "icon": "samba-server"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-stirling-pdf",
+      "name": "stirling-pdf",
+      "version": "1.0",
+      "icon": "stirling-pdf",
+      "services": [
+        {
+          "unit": "stirling-pdf.service",
+          "icon": "stirling-pdf"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-syslog",
+      "name": "syslog",
+      "version": "1.0",
+      "services": [
+        {
+          "unit": "syslog.service"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-torrent",
+      "name": "torrent",
+      "version": "1.0",
+      "icon": "qbittorrent",
+      "services": [
+        {
+          "unit": "vpn.service",
+          "label": "VPN",
+          "icon": "wireguard"
+        },
+        {
+          "unit": "qbittorrent.service",
+          "label": "qBittorrent",
+          "icon": "qbittorrent"
+        },
+        {
+          "unit": "qui.service",
+          "label": "qui",
+          "icon": "qui"
+        },
+        {
+          "unit": "transmission.service",
+          "label": "Transmission",
+          "icon": "transmission"
+        },
+        {
+          "unit": "deluged.service",
+          "label": "Deluge",
+          "icon": "deluge"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-uptime-kuma",
+      "name": "uptime-kuma",
+      "version": "1.0",
+      "icon": "uptime-kuma",
+      "services": [
+        {
+          "unit": "uptime-kuma.service",
+          "icon": "uptime-kuma"
+        }
+      ]
+    },
+    {
+      "source": "github:homelab-ngx/stack-vaultwarden",
+      "name": "vaultwarden",
+      "version": "1.0",
+      "icon": "vaultwarden",
+      "services": [
+        {
+          "unit": "vaultwarden.service",
+          "icon": "vaultwarden"
+        }
+      ]
+    }
+  ]
+}
