@@ -518,6 +518,22 @@
       ]
     },
     {
+      "source": "github:homelab-ngx/stack-postgresql",
+      "name": "postgresql",
+      "version": "1.1",
+      "description": "PostgreSQL relational database server for LAN clients.",
+      "icon": "postgresql",
+      "services": [
+        {
+          "unit": "postgresql.service",
+          "label": "PostgreSQL",
+          "description": "Open source object-relational database system.",
+          "upstream": "https://www.postgresql.org",
+          "icon": "postgresql"
+        }
+      ]
+    },
+    {
       "source": "github:homelab-ngx/stack-samba",
       "name": "samba",
       "version": "1.1",

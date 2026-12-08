@@ -129,6 +129,10 @@ This marketplace is included in every homelab-ngx instance. You can search, inst
 
   Self-hosted OpenID Connect provider that signs users in with passkeys.
 
+- **[PostgreSQL](https://github.com/homelab-ngx/stack-postgresql)**
+
+  Open source object-relational database system.
+
 - **Prowlarr** · part of [arr](https://github.com/homelab-ngx/stack-arr)
 
   Indexer manager and proxy for torrent trackers and Usenet indexers.
