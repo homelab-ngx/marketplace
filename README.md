@@ -149,6 +149,10 @@ This marketplace is included in every homelab-ngx instance. You can search, inst
 
   Self-hosted web app for editing, merging, splitting, converting and OCRing PDFs.
 
+- **[Syncthing](https://github.com/homelab-ngx/stack-syncthing)**
+
+  Open source continuous file synchronization.
+
 - **[Syslog Receiver](https://github.com/homelab-ngx/stack-syslog)**
 
   Receives syslog messages over UDP and TCP and writes them to the journal.
