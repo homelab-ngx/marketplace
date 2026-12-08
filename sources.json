@@ -1,6 +1,7 @@
 {
   "stacks": [
     "github:homelab-ngx/stack-actual",
+    "github:homelab-ngx/stack-adguard-home",
     "github:homelab-ngx/stack-arr",
     "github:homelab-ngx/stack-audiobookshelf",
     "github:homelab-ngx/stack-authelia",
