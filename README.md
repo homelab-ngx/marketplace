@@ -49,6 +49,10 @@ This marketplace is included in every homelab-ngx instance. You can search, inst
 
   NVR with realtime local object detection for IP cameras.
 
+- **[Gitea](https://github.com/homelab-ngx/stack-gitea)**
+
+  Self-hosted Git service with code review, team collaboration and package registry.
+
 - **[Heimdall](https://github.com/homelab-ngx/stack-heimdall)**
 
   Application dashboard and launcher.
