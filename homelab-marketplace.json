@@ -349,6 +349,46 @@
       ]
     },
     {
+      "source": "github:homelab-ngx/stack-paperless",
+      "name": "paperless",
+      "version": "1.1",
+      "description": "Paperless-ngx document management system with OCR, PostgreSQL, Redis, Apache Tika and Gotenberg.",
+      "icon": "paperless-ngx",
+      "services": [
+        {
+          "unit": "paperless-web.service",
+          "label": "Paperless-ngx",
+          "description": "Document management system to scan, index and archive your documents.",
+          "upstream": "https://docs.paperless-ngx.com",
+          "icon": "paperless-ngx"
+        },
+        {
+          "unit": "postgresql.service",
+          "label": "PostgreSQL",
+          "upstream": "https://www.postgresql.org",
+          "icon": "postgresql"
+        },
+        {
+          "unit": "redis-paperless.service",
+          "label": "Redis",
+          "upstream": "https://redis.io",
+          "icon": "redis"
+        },
+        {
+          "unit": "tika.service",
+          "label": "Apache Tika",
+          "upstream": "https://tika.apache.org",
+          "icon": "apache"
+        },
+        {
+          "unit": "gotenberg.service",
+          "label": "Gotenberg",
+          "upstream": "https://gotenberg.dev",
+          "icon": "gotenberg"
+        }
+      ]
+    },
+    {
       "source": "github:homelab-ngx/stack-pinchflat",
       "name": "pinchflat",
       "version": "1.1",

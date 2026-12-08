@@ -97,6 +97,10 @@ This marketplace is included in every homelab-ngx instance. You can search, inst
 
   A safe home for all your data: file sync, calendars, contacts and sharing.
 
+- **[Paperless-ngx](https://github.com/homelab-ngx/stack-paperless)**
+
+  Document management system to scan, index and archive your documents.
+
 - **[Pinchflat-NGX](https://github.com/homelab-ngx/stack-pinchflat)**
 
   Self-hosted YouTube media manager that downloads channels and playlists.
