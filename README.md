@@ -71,7 +71,7 @@ This marketplace is included in every homelab-ngx instance. You can search, inst
 
 - **[players](https://github.com/homelab-ngx/stack-plex-jellyfin)**
 
-  Plex and Jellyfin media servers with WatchState play-state sync.
+  Plex and Jellyfin media servers, WatchState play-state sync and Tautulli Plex monitoring.
 
 - **[pocket-id](https://github.com/homelab-ngx/stack-pocket-id)**
 

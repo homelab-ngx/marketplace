@@ -334,7 +334,7 @@
       "source": "github:homelab-ngx/stack-plex-jellyfin",
       "name": "players",
       "version": "1.1",
-      "description": "Plex and Jellyfin media servers with WatchState play-state sync.",
+      "description": "Plex and Jellyfin media servers, WatchState play-state sync and Tautulli Plex monitoring.",
       "icon": "plex",
       "services": [
         {
@@ -356,6 +356,13 @@
           "label": "WatchState",
           "description": "Self-hosted tool that syncs play state across Plex, Jellyfin and Emby.",
           "upstream": "https://github.com/arabcoders/watchstate"
+        },
+        {
+          "unit": "tautulli.service",
+          "label": "Tautulli",
+          "description": "A Python based monitoring and tracking tool for Plex Media Server.",
+          "upstream": "https://tautulli.com",
+          "icon": "tautulli"
         }
       ]
     },
