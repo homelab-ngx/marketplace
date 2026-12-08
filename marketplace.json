@@ -1,0 +1,105 @@
+{
+  "$schema": "https://homelab-ngx.com/schema/marketplace-2.json",
+  "version": "2.0",
+  "stacks": [
+    {
+      "source": "github:homelab-ngx/stack-actual"
+    },
+    {
+      "source": "github:homelab-ngx/stack-adguard-home"
+    },
+    {
+      "source": "github:homelab-ngx/stack-arr"
+    },
+    {
+      "source": "github:homelab-ngx/stack-audiobookshelf"
+    },
+    {
+      "source": "github:homelab-ngx/stack-authelia"
+    },
+    {
+      "source": "github:homelab-ngx/stack-calibre-web"
+    },
+    {
+      "source": "github:homelab-ngx/stack-dashy"
+    },
+    {
+      "source": "github:homelab-ngx/stack-frigate"
+    },
+    {
+      "source": "github:homelab-ngx/stack-gitea"
+    },
+    {
+      "source": "github:homelab-ngx/stack-ha-bridge"
+    },
+    {
+      "source": "github:homelab-ngx/stack-heimdall"
+    },
+    {
+      "source": "github:homelab-ngx/stack-homarr"
+    },
+    {
+      "source": "github:homelab-ngx/stack-homepage"
+    },
+    {
+      "source": "github:homelab-ngx/stack-immich"
+    },
+    {
+      "source": "github:homelab-ngx/stack-mariadb"
+    },
+    {
+      "source": "github:homelab-ngx/stack-mealie"
+    },
+    {
+      "source": "github:homelab-ngx/stack-navidrome"
+    },
+    {
+      "source": "github:homelab-ngx/stack-nextcloud"
+    },
+    {
+      "source": "github:homelab-ngx/stack-ntfy"
+    },
+    {
+      "source": "github:homelab-ngx/stack-ollama"
+    },
+    {
+      "source": "github:homelab-ngx/stack-paperless"
+    },
+    {
+      "source": "github:homelab-ngx/stack-pinchflat"
+    },
+    {
+      "source": "github:homelab-ngx/stack-plex-jellyfin"
+    },
+    {
+      "source": "github:homelab-ngx/stack-pocket-id"
+    },
+    {
+      "source": "github:homelab-ngx/stack-postgresql"
+    },
+    {
+      "source": "github:homelab-ngx/stack-samba"
+    },
+    {
+      "source": "github:homelab-ngx/stack-speedtest-tracker"
+    },
+    {
+      "source": "github:homelab-ngx/stack-stirling-pdf"
+    },
+    {
+      "source": "github:homelab-ngx/stack-syncthing"
+    },
+    {
+      "source": "github:homelab-ngx/stack-syslog"
+    },
+    {
+      "source": "github:homelab-ngx/stack-torrent"
+    },
+    {
+      "source": "github:homelab-ngx/stack-uptime-kuma"
+    },
+    {
+      "source": "github:homelab-ngx/stack-vaultwarden"
+    }
+  ]
+}
