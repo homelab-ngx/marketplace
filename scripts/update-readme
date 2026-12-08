@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Writes the stack list from homelab-marketplace.json into README.md between
-# two marker lines. Everything outside those markers stays untouched.
+# Writes the alphabetical app list from homelab-marketplace.json into README.md
+# between two marker lines. Everything outside those markers stays untouched.
 #
 #   update-readme [--check] [DIR]
 #
@@ -71,12 +71,8 @@ jq -r '
     else (.unit | sub("\\.service$"; ""))
     end;
 
-  def join_and:
-    if length == 0 then ""
-    elif length == 1 then .[0]
-    elif length == 2 then "\(.[0]) and \(.[1])"
-    else "\(.[0:-1] | join(", ")) and \(.[-1])"
-    end;
+  def clean:
+    gsub("\\s+"; " ") | gsub("^ | $"; "");
 
   def ensure_dot:
     if . == "" then ""
@@ -84,44 +80,29 @@ jq -r '
     else . + "."
     end;
 
-  def words:
-    ascii_downcase | [scan("[a-z0-9]+")];
-
-  def mentioned_in($desc):
-    ($desc | ascii_downcase) as $d
-    | (words | length > 0)
-    and (words | all(. as $w | ($d | test("(^|[^a-z0-9])" + $w + "([^a-z0-9]|$)"))));
-
-  def stack_body:
-    ((.services // []) | map(select((.description // "") != ""))) as $described
-    | (if ($described | length) > 0 then $described else (.services // []) end) as $apps
-    | ($apps | map(svc_label)) as $labels
-    | ((.description // "") | gsub("\\s+"; " ") | gsub("^ | $"; "")) as $desc
-    | if $desc != "" then
-        if ($labels | length) > 1 then
-          ($labels | map(select(mentioned_in($desc) | not))) as $missing
-          | if ($missing | length) == 0 then
-              $desc | ensure_dot
-            elif ($missing | length) == ($labels | length) then
-              "\($desc | ensure_dot) Includes \($labels | join_and)."
-            else
-              "\($desc | ensure_dot) Also includes \($missing | join_and)."
-            end
-        else
-          $desc | ensure_dot
-        end
-      elif ($described | length) == 1 then
-        ($described[0].description | gsub("\\s+"; " ") | gsub("^ | $"; "") | ensure_dot)
-      elif ($labels | length) > 0 then
-        "Includes \($labels | join_and)."
-      else
-        ""
-      end;
-
-  .stacks
+  [
+    .stacks[]
+    | . as $st
+    | ((.services // []) | map(select(((.description // "") | clean) != ""))) as $apps
+    | ($apps | length) as $count
+    | ($st.source | repo_url) as $url
+    | $apps[]
+    | {
+        label: svc_label,
+        desc: ((.description // "") | clean | ensure_dot),
+        stack: $st.name,
+        url: $url,
+        count: $count
+      }
+  ]
+  | sort_by([(.label | ascii_downcase), .label, .stack, .url])
   | map(
-      "- **[\(.name)](\(.source | repo_url))**"
-      + (stack_body as $b | if $b != "" then "\n\n  \($b)" else "" end)
+      (if .count == 1 then
+         "- **[\(.label)](\(.url))**"
+       else
+         "- **\(.label)** · part of [\(.stack)](\(.url))"
+       end)
+      + "\n\n  \(.desc)"
     )
   | join("\n\n")
 ' "$index" > "$tmp/section"
