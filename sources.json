@@ -14,6 +14,7 @@
     "github:homelab-ngx/stack-homarr",
     "github:homelab-ngx/stack-homepage",
     "github:homelab-ngx/stack-immich",
+    "github:homelab-ngx/stack-mariadb",
     "github:homelab-ngx/stack-mealie",
     "github:homelab-ngx/stack-navidrome",
     "github:homelab-ngx/stack-nextcloud",
