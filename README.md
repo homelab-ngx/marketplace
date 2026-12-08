@@ -157,6 +157,10 @@ This marketplace is included in every homelab-ngx instance. You can search, inst
 
   Smart PVR for newsgroup and bittorrent users.
 
+- **[Speedtest Tracker](https://github.com/homelab-ngx/stack-speedtest-tracker)**
+
+  Self-hosted internet performance tracking application that runs speedtests using Ookla's Speedtest service.
+
 - **[Stirling-PDF](https://github.com/homelab-ngx/stack-stirling-pdf)**
 
   Self-hosted web app for editing, merging, splitting, converting and OCRing PDFs.
