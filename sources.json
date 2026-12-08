@@ -22,6 +22,7 @@
     "github:homelab-ngx/stack-plex-jellyfin",
     "github:homelab-ngx/stack-pocket-id",
     "github:homelab-ngx/stack-samba",
+    "github:homelab-ngx/stack-speedtest-tracker",
     "github:homelab-ngx/stack-stirling-pdf",
     "github:homelab-ngx/stack-syncthing",
     "github:homelab-ngx/stack-syslog",
