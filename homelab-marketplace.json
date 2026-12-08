@@ -387,6 +387,22 @@
       ]
     },
     {
+      "source": "github:homelab-ngx/stack-ntfy",
+      "name": "ntfy",
+      "version": "1.1",
+      "description": "ntfy push notification server over HTTP.",
+      "icon": "ntfy",
+      "services": [
+        {
+          "unit": "ntfy-sh.service",
+          "label": "ntfy",
+          "description": "Send push notifications to your phone or desktop using PUT/POST.",
+          "upstream": "https://ntfy.sh",
+          "icon": "ntfy"
+        }
+      ]
+    },
+    {
       "source": "github:homelab-ngx/stack-ollama",
       "name": "ollama",
       "version": "1.1",

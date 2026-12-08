@@ -105,6 +105,10 @@ This marketplace is included in every homelab-ngx instance. You can search, inst
 
   A safe home for all your data: file sync, calendars, contacts and sharing.
 
+- **[ntfy](https://github.com/homelab-ngx/stack-ntfy)**
+
+  Send push notifications to your phone or desktop using PUT/POST.
+
 - **Ollama** · part of [ollama](https://github.com/homelab-ngx/stack-ollama)
 
   Get up and running with DeepSeek, Qwen, Gemma and other models locally.
