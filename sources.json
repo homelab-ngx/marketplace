@@ -15,6 +15,7 @@
     "github:homelab-ngx/stack-mealie",
     "github:homelab-ngx/stack-navidrome",
     "github:homelab-ngx/stack-nextcloud",
+    "github:homelab-ngx/stack-ollama",
     "github:homelab-ngx/stack-paperless",
     "github:homelab-ngx/stack-pinchflat",
     "github:homelab-ngx/stack-plex-jellyfin",
