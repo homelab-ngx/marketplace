@@ -13,6 +13,10 @@ This marketplace is included in every homelab-ngx instance. You can search, inst
 
   Local-first personal finance app.
 
+- **[AdGuard Home](https://github.com/homelab-ngx/stack-adguard-home)**
+
+  Network-wide ads and trackers blocking DNS server.
+
 - **[Audiobookshelf](https://github.com/homelab-ngx/stack-audiobookshelf)**
 
   Self-hosted audiobook and podcast server.
