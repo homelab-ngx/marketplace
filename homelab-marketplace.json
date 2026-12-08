@@ -315,6 +315,40 @@
       ]
     },
     {
+      "source": "github:homelab-ngx/stack-nextcloud",
+      "name": "nextcloud",
+      "version": "1.1",
+      "description": "Nextcloud self-hosted file sync, calendar, contacts and collaboration server.",
+      "icon": "nextcloud",
+      "services": [
+        {
+          "unit": "phpfpm-nextcloud.service",
+          "label": "Nextcloud",
+          "description": "A safe home for all your data: file sync, calendars, contacts and sharing.",
+          "upstream": "https://nextcloud.com",
+          "icon": "nextcloud"
+        },
+        {
+          "unit": "nginx.service",
+          "label": "nginx",
+          "upstream": "https://nginx.org",
+          "icon": "nginx"
+        },
+        {
+          "unit": "postgresql.service",
+          "label": "PostgreSQL",
+          "upstream": "https://www.postgresql.org",
+          "icon": "postgresql"
+        },
+        {
+          "unit": "redis-nextcloud.service",
+          "label": "Redis",
+          "upstream": "https://redis.io",
+          "icon": "redis"
+        }
+      ]
+    },
+    {
       "source": "github:homelab-ngx/stack-pinchflat",
       "name": "pinchflat",
       "version": "1.1",

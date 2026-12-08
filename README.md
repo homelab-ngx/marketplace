@@ -93,6 +93,10 @@ This marketplace is included in every homelab-ngx instance. You can search, inst
 
   Self-hosted music server and streamer with a web UI and Subsonic API.
 
+- **[Nextcloud](https://github.com/homelab-ngx/stack-nextcloud)**
+
+  A safe home for all your data: file sync, calendars, contacts and sharing.
+
 - **[Pinchflat-NGX](https://github.com/homelab-ngx/stack-pinchflat)**
 
   Self-hosted YouTube media manager that downloads channels and playlists.
