@@ -21,6 +21,7 @@
     "github:homelab-ngx/stack-pocket-id",
     "github:homelab-ngx/stack-samba",
     "github:homelab-ngx/stack-stirling-pdf",
+    "github:homelab-ngx/stack-syncthing",
     "github:homelab-ngx/stack-syslog",
     "github:homelab-ngx/stack-torrent",
     "github:homelab-ngx/stack-uptime-kuma",
