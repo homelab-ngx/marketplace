@@ -9,7 +9,8 @@
       "source": "github:homelab-ngx/stack-adguard-home"
     },
     {
-      "source": "github:homelab-ngx/stack-arr"
+      "source": "github:homelab-ngx/stack-arr",
+      "featured": true
     },
     {
       "source": "github:homelab-ngx/stack-audiobookshelf"
@@ -24,7 +25,8 @@
       "source": "github:homelab-ngx/stack-dashy"
     },
     {
-      "source": "github:homelab-ngx/stack-frigate"
+      "source": "github:homelab-ngx/stack-frigate",
+      "featured": true
     },
     {
       "source": "github:homelab-ngx/stack-gitea"
@@ -78,7 +80,8 @@
       "source": "github:homelab-ngx/stack-postgresql"
     },
     {
-      "source": "github:homelab-ngx/stack-samba"
+      "source": "github:homelab-ngx/stack-samba",
+      "featured": true
     },
     {
       "source": "github:homelab-ngx/stack-speedtest-tracker"
